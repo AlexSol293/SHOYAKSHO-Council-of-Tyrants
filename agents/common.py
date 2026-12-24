@@ -13,7 +13,7 @@ def ask_model(system_prompt, user_prompt, temperature=0.4):
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "HTTP-Referer": os.getenv("PUBLIC_SITE_URL", "https://github.com/"),
-        "X-Title": "SHОЯКШО Editorial Board",
+        "X-Title": "SHOYAKSHO Editorial Board",
     }
     payload = {
         "model": MODEL,
