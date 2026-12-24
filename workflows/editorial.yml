@@ -1,0 +1,35 @@
+name: SHОЯКШО Editorial Board
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 07:00 UTC = 09:00 Kyiv in winter / 10:00 in summer.
+    - cron: "0 7 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  run-editorial-board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run editorial board
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
